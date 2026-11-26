@@ -11,8 +11,7 @@ A self-contained, interactive proposal page for a 4-day bike trip: route overvie
 
 ## Live page
 
-<!-- PAGES_URL -->
-_GitHub Pages URL: TBD_
+https://matstanovsky.github.io/B2M2B2027/
 
 ## Local preview
 
