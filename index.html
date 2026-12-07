@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maribor → Bratislava by bike · April 2027</title>
+<meta name="theme-color" content="#2f6b4f">
+<meta name="description" content="Bike trip plan Maribor → Bratislava, 15–18 April 2027: route, costs and the accommodation vote.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="B2M2B 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -118,6 +127,57 @@ input[type=range]{accent-color:var(--green);width:180px;vertical-align:middle}
 @media(max-width:620px){.pack{columns:1}.compare{grid-template-columns:1fr}}
 .pack li{margin-bottom:4px}
 footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
+/* hero buttons + install */
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--green);border:1.5px solid #fff;border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.cta.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.cta[hidden],.ios-hint[hidden]{display:none}
+.ios-hint{font-size:13px;opacity:.9;margin:10px 0 0}
+/* vote */
+#vote{scroll-margin-top:70px}
+.vote-intro{color:var(--muted);max-width:760px;margin:-4px 0 20px}
+.night{margin-bottom:16px}
+.night-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:14px}
+.night-head h3{font-size:22px}
+.night-head .when{color:var(--muted);font-weight:600;font-size:14px}
+.night-head .status{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.cand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.cand-grid{grid-template-columns:1fr}}
+.cand{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 12px;transition:border-color .15s,box-shadow .15s}
+.cand.picked{border-color:var(--green);box-shadow:0 0 0 3px var(--green2)}
+.cand h4{margin:0 0 6px;font-size:16.5px;line-height:1.3;padding-right:70px}
+.lead{position:absolute;top:12px;right:12px;background:var(--green);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.price b{font-family:Fraunces,Georgia,serif;font-size:26px;font-variant-numeric:tabular-nums}
+.price span{font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#f4f1e8;color:var(--muted)}
+.tag.bf{background:#fcefd5;color:#7a4f0c}
+.pc{list-style:none;padding:0;margin:10px 0 12px;font-size:13.5px;line-height:1.45}
+.pc li{position:relative;padding-left:20px;margin:4px 0}
+.pc li::before{content:'✓';position:absolute;left:2px;color:var(--green);font-weight:800}
+.pc li.con::before{content:'–';left:4px;color:var(--warn)}
+.cand-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.tally{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--muted)}
+.track{flex:1;height:6px;background:#efeadf;border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--green);border-radius:3px;transition:width .3s}
+.voters{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.voter{font-size:12px;font-weight:600;background:var(--green2);color:#1d4232;padding:2px 9px;border-radius:999px}
+.voter.pending{background:#fff;border:1px dashed var(--green);color:var(--green)}
+.cand-actions{display:flex;align-items:center;gap:10px;margin-top:10px}
+.pick{flex:1;border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.cand.picked .pick{background:var(--green);color:#fff}
+.cand-actions a{font-size:13px;font-weight:600;white-space:nowrap}
+.vote-bar{position:sticky;bottom:12px;z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:6px;padding:14px 16px;box-shadow:0 8px 28px rgba(31,42,36,.16)}
+.vote-bar label{font-size:13px;font-weight:700;color:var(--muted)}
+.vote-bar input{font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;min-width:0;flex:1 1 160px;max-width:260px}
+.vote-bar input:focus{outline:none;border-color:var(--green)}
+.vote-bar .picks{font-size:14px;color:var(--muted);font-weight:600}
+.vote-bar .btn.primary{margin-left:auto;font-size:15px;padding:10px 16px;cursor:pointer}
+.vote-bar .btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.vote-bar .msg{flex-basis:100%;font-size:13.5px;color:var(--muted);margin:0}
+.vote-bar pre{flex-basis:100%;margin:0;background:#f4f1e8;border-radius:10px;padding:10px 12px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+@media(max-width:620px){.vote-bar .btn.primary{margin-left:0;width:100%;justify-content:center}.vote-bar input{max-width:none}}
 </style>
 </head>
 <body>
@@ -138,6 +198,11 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
       <div class="chip" data-i18n="chipNights">🛏️ 3 nights</div>
       <div class="chip">🇸🇰 🇦🇹 🇸🇮</div>
     </div>
+    <div class="hero-cta">
+      <a class="cta" href="#vote" data-i18n="ctaVote">🗳️ Vote where we sleep</a>
+      <button class="cta ghost" type="button" id="installBtn" hidden></button>
+    </div>
+    <p class="ios-hint" id="iosHint" hidden></p>
   </div>
   <svg class="hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 90 C180 40 300 60 420 75 S700 20 860 55 S1140 90 1260 50 S1400 60 1440 55 V140 H0Z" fill="#9dbb86" opacity=".55"/>
@@ -168,6 +233,13 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
       <p class="small" style="margin:10px 0 0" data-i18n="gpxNote">GPX files are generated from the simplified tracks drawn on this map (a point roughly every 200 m) — good for planning and rough navigation, not precise at every turn.</p>
     </div>
   </div>
+</section>
+
+<section id="vote">
+  <div class="sec-title"><h2 data-i18n="hVote">Where do we sleep? Vote!</h2></div>
+  <p class="vote-intro" id="voteIntro"></p>
+  <div id="pollNights"></div>
+  <div class="vote-bar card" id="voteBar"></div>
 </section>
 
 <section id="days">
@@ -270,6 +342,7 @@ const SK = {
   ovNote:'Vzdialenosti a prevýšenie sú namerané z GPX trás (oficiálna trasa EuroVelo 9 pre 2. a 3. deň, trasa z mapy.com pre 4. deň). Čas jazdy = čistý čas v sedle pri zvolenom tempe plus prirážka za stúpanie; pripočítajte 1,5 – 2,5 h na obed, kávu a fotozastávky.',
   gpxAll:'Stiahnuť všetky 3 dni jazdy (GPX) ↓',
   gpxNote:'GPX súbory sú vygenerované zo zjednodušených trás nakreslených na tejto mape (bod približne každých 200 m) – stačia na plánovanie a orientačnú navigáciu, nie sú presné na každej odbočke.',
+  ctaVote:'🗳️ Hlasuj, kde budeme spať', hVote:'Kde budeme spať? Hlasuj!',
   hDays:'Deň po dni', hCosts:'Koľko to stojí',
   foodLabel:'Rozpočet na jedlo a pitie: <b id="foodV">35 €</b> na osobu a deň (pi – ne)',
   cmpTitle:'2 vs. 3 osoby',
@@ -298,6 +371,7 @@ function setLang(l){
   if(l===lang) return;
   lang = l; try{ localStorage.setItem(LANG_KEY,l); }catch(e){}
   applyStatic(); drawMap(); buildDays(); update();
+  if(window.onLangChange) window.onLangChange();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 const state = {people:2, pace:18, food:35,
@@ -620,6 +694,210 @@ seg('segPace',v=>state.pace=v);
 document.getElementById('food').oninput=e=>{state.food=+e.target.value; renderCosts(); renderPill();};
 
 applyStatic(); drawMap(); buildDays(); update();
+</script>
+
+<script>
+/* ---------- accommodation vote ----------
+   Votes live in votes.txt ("night | option | name" per line). The page reads that file and shows
+   everyone's votes; a visitor's own picks are turned into those lines to send to the organiser,
+   who pastes them into votes.txt. Prices are for 3 people, one night. */
+const POLL = [
+ {key:'maribor', stay:'n1', n:1, town:'Maribor', opts:[
+  {id:'bon-voyage', name:'Apartment Bon Voyage', url:'https://www.booking.com/Share-4qT73v', price:84,
+   pros:{en:['Lowest price of the three','Central, ~13 min walk from the station','Rated “Very good” by ~290 guests'],
+         sk:['Najnižšia cena z troch','V centre, ~13 min pešo od stanice','Hodnotenie „Veľmi dobré“ od ~290 hostí']},
+   cons:{en:['Bike storage not mentioned, ask the host'],sk:['Úschova bicyklov neuvedená, treba sa opýtať']}},
+  {id:'n-bella', name:'Apartment N Bella', url:'https://www.booking.com/Share-UFV2pH', price:105,
+   pros:{en:['Newly listed apartment','Middle of the price range'],sk:['Novo ponúkaný apartmán','Stredná cenová hladina']},
+   cons:{en:['New on Booking, few reviews to go by','Bike storage not mentioned, ask the host'],sk:['Na Bookingu je nový, málo recenzií','Úschova bicyklov neuvedená, treba sa opýtať']}},
+  {id:'mari-bor', name:'Apartment Mari&Bor', url:'https://www.booking.com/Share-L2EBQ8', price:120,
+   pros:{en:['Top guest score: 9.7','Old town, close to Lent, our dinner spot','Step-free access and a terrace, easy with bikes'],
+         sk:['Najlepšie hodnotenie hostí: 9,7','Staré mesto, kúsok od Lentu, kde chceme večerať','Bezbariérový vstup a terasa, ľahké s bicyklami']},
+   cons:{en:['Priciest of the three','~1.8 km from the station'],sk:['Najdrahšie z troch','~1,8 km od stanice']}}
+ ]},
+ {key:'fursten', stay:'n2', n:2, town:{en:'Fürstenfeld area',sk:'Okolie Fürstenfeldu'}, opts:[
+  {id:'leitgeb', name:'Landgasthof Leitgeb', url:'https://www.booking.com/Share-AJNDXW', price:88, priceBf:113,
+   pros:{en:['Cheapest, even with breakfast','Country inn with its own restaurant: dinner without moving'],
+         sk:['Najlacnejšie, aj s raňajkami','Vidiecky hostinec s reštauráciou: večera bez presunu']},
+   cons:{en:['In Rudersdorf, ~2 km off the route','Quiet village, not much around'],sk:['V Rudersdorfe, ~2 km mimo trasy','Tichá dedina, okolo veľa nie je']}},
+  {id:'pine-house', name:'Pine House', url:'https://www.booking.com/Share-74qMyR', price:150,
+   pros:{en:['Whole apartment with terrace and garden','Quiet street, guests rate it ~9.4'],sk:['Celý apartmán s terasou a záhradou','Tichá ulica, hostia hodnotia ~9,4']},
+   cons:{en:['High price with no breakfast','One bedroom + living room, check the beds for 3'],sk:['Vysoká cena bez raňajok','Jedna spálňa + obývačka, overiť postele pre troch']}},
+  {id:'jufa', name:'JUFA Hotel Fürstenfeld', url:'https://www.booking.com/Share-AbIzhH', price:160, bfIncl:true,
+   pros:{en:['Breakfast buffet included','Right on EuroVelo 9, Bett+Bike certified (bike room)','Hotel with reception and restaurant'],
+         sk:['Raňajkový bufet v cene','Priamo na EuroVelo 9, certifikát Bett+Bike (miestnosť na bicykle)','Hotel s recepciou a reštauráciou']},
+   cons:{en:['Most expensive this night','Functional family-hotel style, reviews ~8/10'],sk:['Najdrahšie v tejto noci','Funkčný rodinný hotel, recenzie ~8/10']}}
+ ]},
+ {key:'wn', stay:'n3', n:3, town:'Wiener Neustadt', opts:[
+  {id:'plaza', name:'Plaza Inn Wiener Neustadt', url:'https://www.booking.com/Share-LzCfAng', price:109, priceBf:135,
+   pros:{en:['Proper hotel right in the city centre','Breakfast only +26 € for all three'],sk:['Poriadny hotel priamo v centre','Raňajky len +26 € pre všetkých troch']},
+   cons:{en:['Chain hotel, less character'],sk:['Reťazcový hotel, menej atmosféry']}},
+  {id:'winworks', name:'Win Budget B&B', url:'https://www.booking.com/Share-r7JiXT', price:104, priceBf:133,
+   pros:{en:['Cheapest this night','Guests rate it ~8.4'],sk:['Najlacnejšie v tejto noci','Hostia hodnotia ~8,4']},
+   cons:{en:['Industrial area, ~3 km from the centre','Budget hotel; the restaurant is in the sister hotel 200 m away'],
+         sk:['Priemyselná zóna, ~3 km od centra','Lacný hotel; reštaurácia je v sesterskom hoteli 200 m ďalej']}},
+  {id:'haus-nova', name:'Pension Haus Nova', url:'https://www.booking.com/Share-ADtyh6', price:131,
+   pros:{en:['Family-run breakfast pension','Central, a short walk to the old town and cathedral','Self check-in, arrive any time'],
+         sk:['Rodinný penzión s raňajkami','V centre, kúsok pešo do starého mesta a k dómu','Self check-in, príchod kedykoľvek']},
+   cons:{en:['Simple rooms','Check that breakfast is in the 131 €'],sk:['Jednoduché izby','Overiť, či sú raňajky v cene 131 €']}}
+ ]}
+];
+
+const PT = {
+ en:{ intro:'Pick one place per night, type your name and tap <b>Send my votes</b>. Votes are public: everyone sees who picked what. Prices are for all 3 of us, one night.',
+  night:n=>`Night ${n}`, votes:n=>n===0?'No votes yet':n===1?'1 vote':`${n} votes`, lead:'Leading', tie:'Tied',
+  pp:v=>`≈ ${v} per person`, bfIncl:'🥐 Breakfast included', bfAdd:v=>`🥐 ${v} with breakfast`,
+  pick:'Pick this', picked:'✓ Your pick', booking:'Booking ↗',
+  name:'Your name', namePh:'e.g. Peter', picks:(a,b)=>`${a} of ${b} nights picked`, send:'Send my votes',
+  needName:'Type your name first 👆', needPick:'Pick at least one place first.',
+  shared:'Sent! Your votes show up for everyone once they are added to the list.',
+  copied:'Copied ✓ Paste it to the trip organiser (WhatsApp, Messenger…). Your votes show up for everyone once they are added.',
+  manual:'Copy this and send it to the trip organiser:',
+  pending:'sent, waiting to be added', loading:'Loading votes…', loadErr:'Couldn\'t load the votes right now, showing your picks only.',
+  shareTitle:'My B2M2B votes', install:'📲 Install app', ios:'To install: tap Share, then “Add to Home Screen”.' },
+ sk:{ intro:'Vyber jedno ubytovanie na každú noc, napíš svoje meno a ťukni na <b>Odoslať hlasy</b>. Hlasovanie je verejné: každý vidí, kto čo vybral. Ceny sú za všetkých troch na jednu noc.',
+  night:n=>`${n}. noc`, votes:n=>n===0?'Zatiaľ bez hlasov':n===1?'1 hlas':n<5?`${n} hlasy`:`${n} hlasov`, lead:'Vedie', tie:'Remíza',
+  pp:v=>`≈ ${v} na osobu`, bfIncl:'🥐 Raňajky v cene', bfAdd:v=>`🥐 ${v} s raňajkami`,
+  pick:'Vybrať', picked:'✓ Tvoj výber', booking:'Booking ↗',
+  name:'Tvoje meno', namePh:'napr. Peter', picks:(a,b)=>`Vybraté ${a} z ${b} nocí`, send:'Odoslať hlasy',
+  needName:'Najprv napíš svoje meno 👆', needPick:'Najprv vyber aspoň jedno ubytovanie.',
+  shared:'Odoslané! Tvoje hlasy uvidia všetci, keď sa pridajú do zoznamu.',
+  copied:'Skopírované ✓ Pošli to organizátorovi výletu (WhatsApp, Messenger…). Tvoje hlasy uvidia všetci, keď sa pridajú do zoznamu.',
+  manual:'Skopíruj toto a pošli organizátorovi výletu:',
+  pending:'odoslané, čaká na pridanie', loading:'Načítavam hlasy…', loadErr:'Hlasy sa teraz nepodarilo načítať, zobrazujem len tvoj výber.',
+  shareTitle:'Moje hlasy B2M2B', install:'📲 Nainštalovať appku', ios:'Inštalácia: ťukni na Zdieľať a potom „Pridať na plochu“.' }
+};
+const pt = (k,...a) => { const v = PT[lang][k]; return typeof v==='function' ? v(...a) : v; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ME_KEY = 'b2m2b-vote';
+
+let me = (()=>{ try{ const v = JSON.parse(localStorage.getItem(ME_KEY)); if(v && typeof v==='object') return {name:v.name||'', picks:v.picks||{}, sent:v.sent||null}; }catch(e){} return {name:'', picks:{}, sent:null}; })();
+const saveMe = () => { try{ localStorage.setItem(ME_KEY, JSON.stringify(me)); }catch(e){} };
+let votes = null, loadState = 'loading', flash = null, prefilled = false;
+
+function parseVotes(txt){
+  const latest = {};                       // night -> lowercased name -> {opt, name}; later lines win
+  txt.split(/\r?\n/).forEach(raw => {
+    const line = raw.trim(); if(!line || line.startsWith('#')) return;
+    const parts = line.split('|').map(s=>s.trim()); if(parts.length < 3) return;
+    const night = POLL.find(x=>x.key===parts[0].toLowerCase()), opt = parts[1].toLowerCase(), name = parts.slice(2).join(' ').trim();
+    if(!night || !name || !night.opts.some(o=>o.id===opt)) return;
+    (latest[night.key] ||= {})[name.toLowerCase()] = {opt, name};
+  });
+  const v = {};
+  POLL.forEach(n => { v[n.key] = {}; n.opts.forEach(o => v[n.key][o.id] = []);
+    Object.values(latest[n.key]||{}).forEach(x => v[n.key][x.opt].push(x.name)); });
+  return v;
+}
+async function loadVotes(){
+  try{
+    const r = await fetch('votes.txt?t='+Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    votes = parseVotes(await r.text()); loadState = 'ok';
+    // a returning voter whose votes are already in the file: show those as their picks
+    if(me.name && !prefilled){ prefilled = true; const nm = me.name.toLowerCase();
+      POLL.forEach(n => { if(me.picks[n.key]) return; const hit = n.opts.find(o => votes[n.key][o.id].some(x=>x.toLowerCase()===nm)); if(hit) me.picks[n.key] = hit.id; }); }
+  }catch(e){ if(!votes) loadState = 'err'; }
+  renderPoll();
+}
+const inFile = (night, opt, name) => !!votes && votes[night][opt].some(x => x.toLowerCase()===name.toLowerCase());
+const priceTxt = v => fmt(v);
+
+function renderPoll(){
+  document.getElementById('voteIntro').innerHTML = pt('intro') + (loadState==='loading' ? ' <span class="small">'+pt('loading')+'</span>' : loadState==='err' ? '<br><span class="small">'+pt('loadErr')+'</span>' : '');
+  document.getElementById('pollNights').innerHTML = POLL.map(n => {
+    const counts = n.opts.map(o => votes ? votes[n.key][o.id].length : 0), max = Math.max(...counts), total = counts.reduce((a,b)=>a+b,0);
+    const leaders = counts.filter(c => c===max).length;
+    const cards = n.opts.map((o,i) => {
+      const names = votes ? votes[n.key][o.id] : [];
+      const sentHere = me.sent && me.sent.picks[n.key]===o.id && !inFile(n.key, o.id, me.sent.name);
+      const chips = names.map(x => `<span class="voter">${esc(x)}</span>`).join('') + (sentHere ? `<span class="voter pending" title="${esc(pt('pending'))}">${esc(me.sent.name)} ⏳</span>` : '');
+      const picked = me.picks[n.key]===o.id;
+      const tags = [o.bfIncl ? `<span class="tag bf">${pt('bfIncl')}</span>` : '', o.priceBf ? `<span class="tag bf">${pt('bfAdd', priceTxt(o.priceBf))}</span>` : ''].join('');
+      return `<article class="cand ${picked?'picked':''}" data-night="${n.key}" data-opt="${o.id}">
+        ${max>0 && counts[i]===max ? `<span class="lead">${leaders>1 ? pt('tie') : pt('lead')}</span>` : ''}
+        <h4>${esc(o.name)}</h4>
+        <div class="price"><b>${priceTxt(o.price)}</b><span>${pt('pp', fmt(Math.round(o.price/3)))}</span></div>
+        ${tags ? `<div class="tags">${tags}</div>` : ''}
+        <ul class="pc">${o.pros[lang].map(x=>`<li>${esc(x)}</li>`).join('')}${o.cons[lang].map(x=>`<li class="con">${esc(x)}</li>`).join('')}</ul>
+        <div class="cand-foot">
+          <div class="tally"><span>${counts[i]}</span><div class="track"><div class="fill" style="width:${total ? counts[i]/total*100 : 0}%"></div></div></div>
+          ${chips ? `<div class="voters">${chips}</div>` : ''}
+          <div class="cand-actions"><button type="button" class="pick" aria-pressed="${picked}">${picked ? pt('picked') : pt('pick')}</button><a href="${o.url}" target="_blank" rel="noopener">${pt('booking')}</a></div>
+        </div>
+      </article>`;
+    }).join('');
+    return `<div class="night card"><div class="night-head"><h3>${pt('night', n.n)} · ${esc(L(n.town))}</h3><span class="when">${esc(L(STAYS[n.stay].night))}</span><span class="status">${pt('votes', total)}</span></div><div class="cand-grid">${cards}</div></div>`;
+  }).join('');
+  document.querySelectorAll('#pollNights .pick').forEach(b => b.onclick = () => {
+    const c = b.closest('.cand'), k = c.dataset.night, id = c.dataset.opt;
+    me.picks[k] = me.picks[k]===id ? undefined : id; if(!me.picks[k]) delete me.picks[k];
+    flash = null; saveMe(); renderPoll();
+  });
+  renderBar();
+}
+
+function renderBar(){
+  const bar = document.getElementById('voteBar'), n = Object.keys(me.picks).length;
+  const focused = document.activeElement && document.activeElement.id==='voteName';
+  if(!bar.querySelector('#voteName')){
+    bar.innerHTML = `<label for="voteName"></label><input id="voteName" maxlength="30" autocomplete="given-name"><span class="picks"></span><button type="button" class="btn primary" id="sendVotes"></button><div class="out" style="display:contents"></div>`;
+    const inp = bar.querySelector('#voteName');
+    inp.value = me.name;
+    inp.oninput = () => { me.name = inp.value.replace(/[|#\n]/g,'').trimStart(); saveMe(); if(flash==='needName'){ flash=null; renderBar(); } };
+    bar.querySelector('#sendVotes').onclick = sendVotes;
+  }
+  bar.querySelector('label').textContent = pt('name');
+  bar.querySelector('#voteName').placeholder = pt('namePh');
+  bar.querySelector('.picks').textContent = pt('picks', n, POLL.length);
+  bar.querySelector('#sendVotes').textContent = pt('send');
+  const out = bar.querySelector('.out');
+  out.innerHTML = !flash ? '' :
+    flash.kind==='text' ? `<p class="msg">${pt(flash.msg)}</p><pre>${esc(flash.text)}</pre>` : `<p class="msg">${pt(flash.msg)}</p>`;
+  if(focused) bar.querySelector('#voteName').focus();
+}
+
+function voteText(){
+  const name = me.name.trim();
+  return [`# ${pt('shareTitle')}: ${name}`, ...POLL.filter(n => me.picks[n.key]).map(n => `${n.key} | ${me.picks[n.key]} | ${name}`)].join('\n');
+}
+async function sendVotes(){
+  const name = me.name.trim();
+  if(!name){ flash = {msg:'needName'}; renderBar(); document.getElementById('voteName').focus(); return; }
+  if(!Object.keys(me.picks).length){ flash = {msg:'needPick'}; renderBar(); return; }
+  const text = voteText();
+  me.sent = {name, picks:{...me.picks}}; saveMe();
+  let done = null;
+  if(navigator.share && matchMedia('(pointer:coarse)').matches){
+    try{ await navigator.share({title:pt('shareTitle'), text}); done = 'shared'; }
+    catch(e){ if(e && e.name==='AbortError'){ renderPoll(); return; } }
+  }
+  if(!done){ try{ await navigator.clipboard.writeText(text); done = 'copied'; }catch(e){} }
+  flash = done ? {kind:'text', msg:done, text} : {kind:'text', msg:'manual', text};
+  renderPoll();
+}
+
+window.onLangChange = () => { renderPoll(); renderInstall(); };
+renderPoll(); loadVotes();
+setInterval(() => { if(!document.hidden) loadVotes(); }, 60000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) loadVotes(); });
+
+/* ---------- installable app (PWA) ---------- */
+let installEvt = null;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+function renderInstall(){
+  const b = document.getElementById('installBtn'), h = document.getElementById('iosHint');
+  b.textContent = pt('install'); b.hidden = !installEvt || standalone;
+  h.textContent = pt('ios'); h.hidden = !(isIOS && !standalone);
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; renderInstall(); });
+addEventListener('appinstalled', () => { installEvt = null; renderInstall(); });
+document.getElementById('installBtn').onclick = async () => {
+  if(!installEvt) return; installEvt.prompt(); try{ await installEvt.userChoice; }catch(e){} installEvt = null; renderInstall();
+};
+renderInstall();
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

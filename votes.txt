@@ -1,0 +1,12 @@
+# B2M2B 2027 · accommodation votes
+#
+# One vote per line:   night | option | name
+# Lines starting with # are ignored. If the same name votes twice for a night, the lower line wins.
+#
+# night   options
+# maribor   bon-voyage, n-bella, mari-bor
+# fursten   leitgeb, pine-house, jufa
+# wn        plaza, winworks, haus-nova
+#
+# Example:   maribor | mari-bor | Peter
+
